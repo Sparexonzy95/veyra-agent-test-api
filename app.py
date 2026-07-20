@@ -1,0 +1,66 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from itertools import count
+from typing import Any
+
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+_tasks: dict[int, dict[str, Any]] = {}
+_id_sequence = count(1)
+
+
+def reset_store() -> None:
+    """Reset the in-memory store. Used by tests."""
+    global _id_sequence
+    _tasks.clear()
+    _id_sequence = count(1)
+
+
+@app.get("/health")
+def health() -> tuple[Any, int]:
+    return jsonify({"status": "ok"}), 200
+
+
+@app.get("/tasks")
+def list_tasks() -> tuple[Any, int]:
+    return jsonify({"tasks": list(_tasks.values())}), 200
+
+
+@app.post("/tasks")
+def create_task() -> tuple[Any, int]:
+    payload = request.get_json(silent=True) or {}
+    title = str(payload.get("title", "")).strip()
+
+    if not title:
+        return jsonify({"error": "title is required"}), 400
+
+    task_id = next(_id_sequence)
+    task = {
+        "id": task_id,
+        "title": title,
+        "completed": False,
+        "completed_at": None,
+    }
+    _tasks[task_id] = task
+    return jsonify(task), 201
+
+
+@app.get("/tasks/<int:task_id>")
+def get_task(task_id: int) -> tuple[Any, int]:
+    task = _tasks.get(task_id)
+    if task is None:
+        return jsonify({"error": "task not found"}), 404
+    return jsonify(task), 200
+
+
+# Intentionally missing:
+# PATCH /tasks/<task_id>/complete
+#
+# The GitHub issue in ISSUE.md defines the required behavior.
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
