@@ -56,10 +56,17 @@ def get_task(task_id: int) -> tuple[Any, int]:
     return jsonify(task), 200
 
 
-# Intentionally missing:
-# PATCH /tasks/<task_id>/complete
-#
-# The GitHub issue in ISSUE.md defines the required behavior.
+@app.patch("/tasks/<int:task_id>/complete")
+def complete_task(task_id: int) -> tuple[Any, int]:
+    task = _tasks.get(task_id)
+    if task is None:
+        return jsonify({"error": "task not found"}), 404
+
+    if not task["completed"]:
+        task["completed"] = True
+        task["completed_at"] = datetime.now(timezone.utc).isoformat()
+
+    return jsonify(task), 200
 
 
 if __name__ == "__main__":
