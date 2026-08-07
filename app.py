@@ -69,5 +69,13 @@ def complete_task(task_id: int) -> tuple[Any, int]:
     return jsonify(task), 200
 
 
+@app.get("/tasks/stats")
+def task_stats() -> tuple[Any, int]:
+    total = len(_tasks)
+    completed = sum(1 for task in _tasks.values() if task["completed"])
+    pending = total - completed
+    return jsonify({"total": total, "completed": completed, "pending": pending}), 200
+
+
 if __name__ == "__main__":
     app.run(debug=True)
