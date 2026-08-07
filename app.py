@@ -29,6 +29,11 @@ def list_tasks() -> tuple[Any, int]:
     return jsonify({"tasks": list(_tasks.values())}), 200
 
 
+@app.get("/tasks/count")
+def count_tasks() -> tuple[Any, int]:
+    return jsonify({"count": len(_tasks)}), 200
+
+
 @app.post("/tasks")
 def create_task() -> tuple[Any, int]:
     payload = request.get_json(silent=True) or {}
