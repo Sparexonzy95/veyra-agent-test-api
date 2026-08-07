@@ -16,6 +16,7 @@ A deliberately small Flask API used to test Veyra's end-to-end client, agent, ve
 | `GET` | `/tasks` | List tasks |
 | `POST` | `/tasks` | Create a task |
 | `GET` | `/tasks/<id>` | Get one task |
+| `GET` | `/tasks/count` | Count tasks |
 
 ## Job to complete
 
