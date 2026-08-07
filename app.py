@@ -56,6 +56,11 @@ def get_task(task_id: int) -> tuple[Any, int]:
     return jsonify(task), 200
 
 
+@app.get("/tasks/<int:task_id>/exists")
+def task_exists(task_id: int) -> tuple[Any, int]:
+    return jsonify({"exists": task_id in _tasks}), 200
+
+
 @app.patch("/tasks/<int:task_id>/complete")
 def complete_task(task_id: int) -> tuple[Any, int]:
     task = _tasks.get(task_id)
