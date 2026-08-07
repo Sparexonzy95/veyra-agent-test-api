@@ -28,3 +28,19 @@ def test_get_unknown_task_returns_404(client):
 
     assert response.status_code == 404
     assert response.get_json() == {"error": "task not found"}
+
+
+def test_exists_returns_true_for_existing_task(client):
+    created = client.post("/tasks", json={"title": "Exists task"}).get_json()
+
+    response = client.get(f"/tasks/{created['id']}/exists")
+
+    assert response.status_code == 200
+    assert response.get_json() == {"exists": True}
+
+
+def test_exists_returns_false_for_unknown_task(client):
+    response = client.get("/tasks/999/exists")
+
+    assert response.status_code == 200
+    assert response.get_json() == {"exists": False}
