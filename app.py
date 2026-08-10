@@ -24,6 +24,15 @@ def health() -> tuple[Any, int]:
     return jsonify({"status": "ok"}), 200
 
 
+@app.get("/api/build-info")
+def build_info() -> tuple[Any, int]:
+    return jsonify({
+        "service": "veyra-agent-test-api",
+        "version": "0.1.0",
+        "status": "ok",
+    }), 200
+
+
 @app.get("/tasks")
 def list_tasks() -> tuple[Any, int]:
     return jsonify({"tasks": list(_tasks.values())}), 200
