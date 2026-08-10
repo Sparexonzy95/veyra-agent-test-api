@@ -24,6 +24,11 @@ def health() -> tuple[Any, int]:
     return jsonify({"status": "ok"}), 200
 
 
+@app.get("/api/ping")
+def ping() -> tuple[Any, int]:
+    return jsonify({"message": "pong"}), 200
+
+
 @app.get("/tasks")
 def list_tasks() -> tuple[Any, int]:
     return jsonify({"tasks": list(_tasks.values())}), 200
